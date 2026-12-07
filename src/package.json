@@ -1,0 +1,11 @@
+{
+  "name": "formume-admin",
+  "private": true,
+  "description": "Readable source of the Formume admin app (assets/admin). Rebuild: npm install, then npm run build.",
+  "scripts": {
+    "build": "node tools/gen-icons.js && wp-scripts build admin-src/index.js --output-path=formume/assets/admin --no-devtool && node tools/postbuild.js"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "30.27.0"
+  }
+}

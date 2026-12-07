@@ -1,0 +1,244 @@
+/*
+ * Formume admin, D2: shared controls, forms list, full-screen builder. Look = the approved mockup (Formume/mockup).
+ * Scoped under .fmu-app (the modal overlay too, it renders inside the app).
+ */
+
+/* ---------- Shared controls ---------- */
+.fmu-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fmu-row { display: flex; align-items: center; gap: 10px; }
+.fmu-stack { display: flex; flex-direction: column; gap: 14px; }
+.fmu-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fmu-app .fmu-help { color: var(--mut); font-size: 12px; margin: 5px 0 0; }
+.fmu-lab { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 6px; }
+.fmu-req { color: var(--bad); }
+.fmu-pro { display: inline-flex; align-items: center; font: 700 9.5px var(--fmu-font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--warn); background: var(--warn-soft); padding: 2px 6px; border-radius: 6px; margin-left: 6px; }
+.fmu-app .fmu-in { width: 100%; min-height: 36px; padding: 6px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--tx); font-size: 13.5px; box-shadow: none; transition: border-color var(--fmu-dur-1), box-shadow var(--fmu-dur-1); }
+.fmu-app textarea.fmu-in { min-height: 76px; resize: vertical; }
+.fmu-app .fmu-in:focus { outline: 0; border-color: var(--pri); box-shadow: 0 0 0 3px var(--soft); }
+.fmu-btn.sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
+.fmu-btn.icon.sm { width: 30px; padding: 0; }
+.fmu-btn.soft { background: var(--soft); color: var(--pri); border-color: transparent; }
+.fmu-switch { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 2px; font-weight: 600; font-size: 13px; }
+.fmu-track { display: inline-flex; flex: none; padding: 3px; gap: 2px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; line-height: 1; }
+.fmu-track > span { min-width: 34px; padding: 6px 10px; border-radius: 7px; text-align: center; color: var(--mut); transition: background var(--fmu-dur-1), color var(--fmu-dur-1), box-shadow var(--fmu-dur-1); }
+.fmu-track > span.sel { background: var(--surface); color: var(--tx); box-shadow: 0 1px 3px rgba(15, 23, 42, .14); }
+.fmu-track > span.sel.on { background: var(--pri-ui); color: #fff; box-shadow: 0 2px 6px -2px rgba(67, 56, 202, .55); }
+.fmu-app .fmu-switch:hover .fmu-track { border-color: var(--line2); }
+.fmu-togrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; font-size: 13px; }
+.fmu-togrow small { display: block; color: var(--mut); font-weight: 400; font-size: 12px; }
+.fmu-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--surface2); border: 1px solid var(--line); flex-wrap: wrap; }
+.fmu-seg button { border: 0; background: none; height: 28px; padding: 0 10px; border-radius: 8px; font-weight: 600; font-size: 12.5px; color: var(--mut); display: inline-flex; align-items: center; gap: 6px; transition: background var(--fmu-dur-1), color var(--fmu-dur-1); }
+.fmu-seg button[aria-pressed="true"] { background: var(--surface); color: var(--tx); box-shadow: var(--shadow-s); }
+.fmu-seg.icons button { width: 32px; padding: 0; justify-content: center; }
+.fmu-app .fmu-callout { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; margin: 0; }
+.fmu-callout.warn { background: var(--warn-soft); color: var(--warn); }
+.fmu-callout.info { background: var(--soft); color: var(--tx); }
+.fmu-callout svg.fi { width: 18px; height: 18px; }
+.fmu-divh { height: 1px; background: var(--line); }
+.fmu-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-s); }
+.fmu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fmu-chips span { border: 1px solid var(--line2); border-radius: 999px; padding: 5px 12px; font-size: 13px; background: var(--surface); }
+
+/* Modal, Pro info, Ctrl K */
+.fmu-overlay { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; padding: 16px; background: rgba(10, 15, 31, .45); backdrop-filter: blur(3px); animation: fmu-fade var(--fmu-dur-2) var(--fmu-ease-out); }
+.fmu-modal { width: min(520px, 100%); background: var(--surface); color: var(--tx); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, .45); animation: fmu-pop var(--fmu-dur-3) var(--fmu-ease-out); }
+.fmu-modal:focus { outline: 0; }
+.fmu-modal-hero { padding: 22px 24px 18px; background: linear-gradient(160deg, var(--soft), transparent 80%); display: flex; flex-direction: column; gap: 10px; }
+.fmu-hero-ic { width: 46px; height: 46px; border-radius: 13px; background: var(--surface); box-shadow: var(--shadow); display: grid; place-items: center; color: var(--ic); }
+.fmu-hero-ic svg.fi { width: 26px; height: 26px; }
+.fmu-modal h2 { font: 700 21px var(--fmu-font-display); letter-spacing: var(--fmu-track-tight); }
+.fmu-modal-list { margin: 0; padding: 0 24px; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.fmu-modal-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; margin: 0; }
+.fmu-modal-list svg.fi { width: 18px; height: 18px; color: var(--ok); }
+.fmu-modal-f { display: flex; justify-content: flex-end; gap: 8px; padding: 18px 24px 20px; }
+.fmu-cmd { width: min(560px, 100%); align-self: start; margin-top: 12vh; }
+.fmu-cmd-in { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: var(--faint); }
+.fmu-app .fmu-cmd-in input { flex: 1; border: 0; background: none; font-size: 15px; color: var(--tx); outline: 0; box-shadow: none; min-height: 32px; }
+.fmu-cmd ul { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow: auto; }
+.fmu-cmd li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer; margin: 0; font-size: 13.5px; }
+.fmu-cmd li.on { background: var(--soft); }
+.fmu-cmd li .fmu-kbd { margin-left: auto; }
+.fmu-cmd-none { color: var(--mut); cursor: default; }
+@keyframes fmu-fade { from { opacity: 0; } }
+@keyframes fmu-pop { from { opacity: 0; transform: translateY(var(--fmu-shift)) scale(var(--fmu-pop)); } }
+
+/* ---------- Forms list ---------- */
+.fmu-tbl { width: 100%; border-collapse: separate; border-spacing: 0; }
+.fmu-tbl th { text-align: left; font: 700 11px var(--fmu-font-body); text-transform: uppercase; letter-spacing: var(--fmu-track-caps); color: var(--faint); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.fmu-tbl td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.fmu-tbl tr:last-child td { border-bottom: 0; }
+.fmu-tbl tbody tr { transition: background var(--fmu-dur-1); }
+.fmu-tbl tbody tr:hover { background: var(--surface2); }
+.fmu-fname { display: flex; align-items: center; gap: 12px; }
+.fmu-fname .fmu-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--soft); color: var(--ic); }
+.fmu-fname b { display: block; font-size: 14px; }
+.fmu-fname a:hover b { color: var(--pri); }
+.fmu-fname small { color: var(--mut); font-size: 12px; }
+.fmu-code { position: relative; font: 12px var(--fmu-font-mono); color: var(--mut); background: var(--surface2); border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; display: inline-flex; align-items: center; gap: 6px; }
+.fmu-code svg.fi { width: 14px; height: 14px; }
+.fmu-code:hover { border-color: var(--line2); color: var(--tx); }
+.fmu-copied { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); background: var(--tx); color: var(--bg); font: 600 11.5px var(--fmu-font-body); padding: 3px 8px; border-radius: 6px; white-space: nowrap; animation: fmu-fade var(--fmu-dur-2); }
+.fmu-actions { text-align: right; white-space: nowrap; }
+.fmu-actions .fmu-btn { margin-left: 4px; }
+
+/* ---------- Builder (full screen) ---------- */
+body.fmu-builder-screen #adminmenumain, body.fmu-builder-screen #wpadminbar { display: none; }
+body.fmu-builder-screen #wpcontent, body.fmu-builder-screen #wpfooter { margin-left: 0; }
+html.wp-toolbar:has(body.fmu-builder-screen) { padding-top: 0; }
+body.fmu-builder-screen .fmu-app.is-builder { height: 100vh; grid-template-columns: minmax(0, 1fr); }
+.fmu-bld { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; min-height: 0; }
+.fmu-bld-loading, .fmu-bld-error { display: grid; place-items: center; gap: 12px; height: 100%; color: var(--mut); align-content: center; }
+.fmu-bbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.fmu-title { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.fmu-app .fmu-title input { font: 700 15px var(--fmu-font-body); border: 1px solid transparent; background: none; border-radius: 8px; padding: 2px 6px; margin-left: -6px; color: var(--tx); width: 260px; max-width: 30vw; box-shadow: none; min-height: 0; }
+.fmu-app .fmu-title input:hover { border-color: var(--line); }
+.fmu-app .fmu-title input:focus { border-color: var(--pri); outline: 0; }
+.fmu-save { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--mut); }
+.fmu-save svg.fi { width: 14px; height: 14px; }
+.fmu-save.is-saved { color: var(--ok); }
+.fmu-save.is-error, .fmu-save.is-stale { color: var(--bad); }
+.fmu-mid { margin: 0 auto; display: flex; gap: 8px; align-items: center; }
+.fmu-cmdk-mini { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface2); border-radius: 10px; height: 36px; padding: 0 8px; color: var(--faint); }
+.fmu-banner { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-size: 13px; }
+.fmu-banner.warn { background: var(--warn-soft); color: var(--warn); }
+.fmu-banner .fmu-btn { margin-left: auto; }
+.fmu-bcols { display: grid; grid-template-columns: 336px minmax(0, 1fr) 312px; min-height: 0; }
+@media (max-width: 1100px) { .fmu-bcols { grid-template-columns: 280px minmax(0, 1fr) 280px; } }
+
+/* Palette */
+.fmu-pal { background: var(--surface); border-right: 1px solid var(--line); padding: 16px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 14px; }
+.fmu-pal-search { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface2); color: var(--faint); }
+.fmu-app .fmu-pal-search input { flex: 1; border: 0; background: none; outline: 0; box-shadow: none; min-height: 0; padding: 0; font-size: 13px; color: var(--tx); }
+.fmu-pal-g h4 { margin: 0 0 9px; font: 700 11px var(--fmu-font-body); text-transform: uppercase; letter-spacing: var(--fmu-track-caps); color: var(--faint); display: flex; align-items: center; }
+/* Field cards: icon on top, name below (names never squeeze or wrap into the icon). */
+.fmu-pal-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+/* Every field is the same one-line pill: icon left, name right (long names are shortened, full name on hover). */
+.fmu-pal-t { display: flex; align-items: center; gap: 9px; height: 44px; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 11px; padding: 0 10px 0 7px; text-align: left; font-size: 13px; font-weight: 500; line-height: 1; color: var(--tx); white-space: nowrap; transition: background var(--fmu-dur-1), border-color var(--fmu-dur-1), transform var(--fmu-dur-1) var(--fmu-ease-out); }
+.fmu-pal-t[draggable="true"] { cursor: grab; }
+.fmu-pal-t:hover { background: var(--soft2); border-color: var(--line2); transform: translateY(var(--fmu-lift)); box-shadow: 0 6px 14px -8px rgba(15, 23, 42, .25); }
+.fmu-pal-t .fmu-ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--soft); color: var(--ic); flex: none; }
+.fmu-pal-t .fmu-ic svg.fi { width: 18px; height: 18px; }
+.fmu-pal-t.is-pro { color: var(--mut); border-style: dashed; }
+.fmu-pal-t.is-pro .fmu-ic { background: var(--surface2); color: var(--faint); }
+
+/* Canvas */
+.fmu-canvas { overflow: auto; padding: 22px 28px 60px; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 18px 18px, var(--bg); }
+.fmu-steps-tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.fmu-steps-tabs button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; height: 30px; padding: 0 12px; font-size: 12.5px; font-weight: 600; color: var(--mut); display: inline-flex; align-items: center; gap: 7px; }
+.fmu-steps-tabs button b { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--surface2); font-size: 11px; color: var(--mut); }
+.fmu-steps-tabs button.on { color: var(--tx); border-color: var(--pri); box-shadow: 0 0 0 3px var(--soft); }
+.fmu-steps-tabs button.on b { background: var(--pri-ui); color: #fff; }
+.fmu-steps-tabs button svg.fi { width: 16px; height: 16px; }
+.fmu-paper { margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 22px; transition: max-width var(--fmu-dur-3) var(--fmu-ease-move); }
+.fmu-grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
+.fmu-cf { position: relative; grid-column: span var(--cols, 12); border: 1px solid transparent; border-radius: 12px; padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: border-color var(--fmu-dur-1), background var(--fmu-dur-1); }
+.fmu-paper.is-phone .fmu-cf { grid-column: span 12; }
+.fmu-paper.is-phone .fmu-cf.mhalf { grid-column: span 6; }
+.fmu-cf:hover { border-color: var(--line2); background: var(--soft2); }
+.fmu-cf.sel { border-color: var(--pri); background: var(--soft2); box-shadow: 0 0 0 3px var(--soft); }
+.fmu-cf.drop-before::before, .fmu-cf.drop-after::after { content: ""; position: absolute; left: 6px; right: 6px; height: 3px; border-radius: 2px; background: var(--pri); }
+.fmu-cf.drop-before::before { top: -7px; }
+.fmu-cf.drop-after::after { bottom: -7px; }
+.fmu-cf-hit { position: absolute; inset: 0; z-index: 1; border: 0; background: none; border-radius: 12px; cursor: pointer; }
+.fmu-cf-hit:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.fmu-tools { position: absolute; top: -15px; right: 10px; z-index: 3; display: flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.fmu-tools button, .fmu-tool-drag { width: 26px; height: 26px; border: 0; background: none; border-radius: 7px; display: grid; place-items: center; color: var(--mut); }
+.fmu-tool-drag { cursor: grab; }
+.fmu-tools button:hover { background: var(--soft); color: var(--tx); }
+.fmu-tools svg.fi { width: 16px; height: 16px; }
+.fmu-resize { position: absolute; right: -5px; top: 50%; z-index: 3; width: 9px; height: 28px; margin-top: -14px; border-radius: 5px; background: var(--pri-ui); box-shadow: 0 0 0 3px var(--surface); cursor: ew-resize; touch-action: none; }
+.fmu-cols-badge { position: absolute; top: 6px; right: 14px; z-index: 3; font: 700 11px var(--fmu-font-body); color: #fff; background: var(--pri-ui); border-radius: 6px; padding: 2px 6px; }
+.fmu-fake { height: 38px; border: 1px solid var(--line2); border-radius: 10px; background: var(--surface); display: flex; align-items: center; gap: 8px; padding: 0 11px; color: var(--faint); font-size: 13px; overflow: hidden; white-space: nowrap; }
+.fmu-fake.tall { height: 76px; align-items: flex-start; padding-top: 9px; }
+.fmu-fake.chev { justify-content: space-between; }
+.fmu-fake.chev::after { content: ""; width: 7px; height: 7px; border: solid var(--faint); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translateY(-2px); }
+.fmu-fake.drop { height: 56px; justify-content: center; border-style: dashed; }
+.fmu-fake.calc { justify-content: space-between; color: var(--tx); font-weight: 700; font-variant-numeric: tabular-nums; }
+.fmu-fake.calc small { font-weight: 400; color: var(--faint); overflow: hidden; text-overflow: ellipsis; }
+.fmu-chips-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.fmu-fp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fmu-fp-help { color: var(--mut); font-size: 12px; }
+.fmu-fp-h { font: 700 18px var(--fmu-font-display); letter-spacing: var(--fmu-track-tight); }
+.fmu-fp-h2 { font-size: 22px; }
+.fmu-fp-h4 { font-size: 15px; }
+.fmu-fp-content { color: var(--mut); font-size: 13.5px; }
+.fmu-fp-hr { border: 0; border-top: 1px solid var(--line2); width: 100%; margin: 8px 0; }
+.fmu-fp-hidden { display: flex; align-items: center; gap: 8px; border: 1.5px dashed var(--line2); border-radius: 10px; padding: 8px 10px; font-size: 13px; color: var(--mut); }
+.fmu-fp-hidden small { margin-left: auto; color: var(--faint); }
+.fmu-fp-consent { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--mut); }
+.fmu-fp-box { width: 16px; height: 16px; border: 1.5px solid var(--line2); border-radius: 4px; flex: none; margin-top: 2px; }
+.fmu-fp-images { display: flex; gap: 8px; flex-wrap: wrap; }
+.fmu-fp-images span { width: 90px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+.fmu-fp-images i { height: 54px; border-radius: 8px; background: linear-gradient(135deg, var(--soft), var(--surface2)); border: 1px solid var(--line); }
+.fmu-fp-stars { display: flex; gap: 2px; color: var(--line2); }
+.fmu-fp-slider { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--mut); }
+.fmu-fp-slider i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--pri-ui) 40%, var(--line) 40%); }
+.fmu-fp-swatch { width: 54px; height: 34px; border-radius: 9px; background: var(--grad-ui); border: 1px solid var(--line); }
+.fmu-drop { grid-column: span 12; border: 1.5px dashed var(--line2); border-radius: 12px; min-height: 46px; display: grid; place-items: center; color: var(--faint); font-size: 12.5px; padding: 8px; text-align: center; transition: border-color var(--fmu-dur-1), background var(--fmu-dur-1); }
+.fmu-drop.on { border-color: var(--pri); background: var(--soft2); color: var(--pri); }
+.fmu-paper-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.fmu-fake-btn { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 10px; background: var(--grad-ui); color: #fff; font-weight: 600; font-size: 13.5px; }
+.fmu-preview-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fmu-preview { width: 100%; transition: max-width var(--fmu-dur-3) var(--fmu-ease-move); }
+.fmu-preview.is-desktop { max-width: 680px; }
+.fmu-preview.is-tablet { max-width: 560px; }
+.fmu-preview.is-phone { max-width: 390px; }
+
+/* Inspector */
+.fmu-ins { background: var(--surface); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.fmu-ins-h { padding: 14px 16px 0; display: flex; align-items: center; gap: 10px; }
+.fmu-ins-h .fmu-ic { width: 34px; height: 34px; border-radius: 9px; background: var(--soft); color: var(--ic); display: grid; place-items: center; flex: none; }
+.fmu-ins-h b { display: block; font-size: 14px; }
+.fmu-ins-h small { color: var(--mut); font-size: 12px; }
+.fmu-ins-h code { font: 11.5px var(--fmu-font-mono); background: var(--surface2); padding: 1px 5px; border-radius: 5px; }
+.fmu-tabs { display: flex; gap: 2px; padding: 12px 16px 0; border-bottom: 1px solid var(--line); }
+.fmu-tabs button { border: 0; background: none; height: 34px; padding: 0 10px; font-weight: 600; font-size: 13px; color: var(--mut); border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; gap: 6px; align-items: center; }
+.fmu-tabs button svg.fi { width: 16px; height: 16px; }
+.fmu-tabs button[aria-selected="true"] { color: var(--tx); border-bottom-color: var(--pri); }
+.fmu-ins-b { padding: 16px; overflow: auto; display: flex; flex-direction: column; gap: 16px; }
+.fmu-ins-b > * { flex-shrink: 0; } /* A long panel scrolls; nothing in it gets squeezed. */
+.fmu-widths { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.fmu-widths button { height: 32px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--mut); }
+.fmu-widths button[aria-pressed="true"] { border-color: var(--pri); background: var(--soft); color: var(--pri); }
+.fmu-opts { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fmu-opts li { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0; }
+.fmu-opts li > .fmu-in { flex: 1; min-width: 0; }
+.fmu-img-row { flex-basis: 100%; display: flex; gap: 6px; align-items: center; padding: 0 0 6px; }
+.fmu-img-row img, .fmu-img-ph { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex: none; background: var(--surface2); display: grid; place-items: center; border: 1px solid var(--line); }
+.fmu-app .fmu-preview-sent { border-radius: 12px; background: var(--soft); color: var(--tx); padding: 10px 12px; font-size: 13px; margin: 0; }
+
+/* Smart rules (D3) */
+.fmu-caps { font: 700 11px var(--fmu-font-body); text-transform: uppercase; letter-spacing: var(--fmu-track-caps); color: var(--faint); }
+.fmu-rule { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--surface2); display: flex; flex-direction: column; gap: 8px; }
+/* One condition: [If][field ——————][×] on the first line, [operator][answer] under it. */
+.fmu-sent { display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 30px; align-items: center; gap: 6px; font-size: 13px; }
+.fmu-sent .fmu-word { grid-column: 1; grid-row: 1; }
+.fmu-app .fmu-sent .fmu-tok { width: 100%; max-width: none; }
+.fmu-sent .fmu-tok.f { grid-column: 2 / 4; grid-row: 1; }
+.fmu-sent .fmu-x { grid-column: 4; grid-row: 1; }
+.fmu-sent .fmu-tok.o { grid-column: 2; grid-row: 2; }
+.fmu-sent .fmu-tok.v { grid-column: 3; grid-row: 2; }
+.fmu-sent:not(:has(.v)) .fmu-tok.o { grid-column: 2 / 4; }
+.fmu-word { color: var(--mut); font-weight: 600; }
+.fmu-cf.sel .fmu-rulebadge { display: none; }
+.fmu-app .fmu-tok { height: 30px; min-height: 30px; max-width: 100%; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line2); background: var(--surface); color: var(--tx); font-weight: 600; font-size: 12.5px; box-shadow: none; line-height: 1; }
+.fmu-app select.fmu-tok { padding-right: 24px; }
+.fmu-app .fmu-tok.f { border-color: transparent; background-color: var(--soft); color: var(--pri); }
+.fmu-app .fmu-tok.v { border-style: dashed; }
+.fmu-app input.fmu-tok { width: 110px; }
+.fmu-app .fmu-tok:focus { outline: 0; border-color: var(--pri); box-shadow: 0 0 0 3px var(--soft); }
+.fmu-grp-or { border-left: 2px solid var(--line2); padding-left: 10px; display: flex; flex-direction: column; gap: 6px; }
+.fmu-rulebadge { position: absolute; top: 8px; right: 10px; display: inline-flex; gap: 4px; align-items: center; font-size: 11px; font-weight: 600; color: var(--pri); }
+.fmu-rulebadge svg.fi { width: 14px; height: 14px; }
+
+/* Toast */
+.fmu-toast-region { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 100001; pointer-events: none; }
+.fmu-toast { display: flex; align-items: center; gap: 8px; background: var(--tx); color: var(--bg); font-weight: 600; font-size: 13px; padding: 9px 14px; border-radius: 10px; box-shadow: var(--shadow); animation: fmu-rise var(--fmu-dur-3) var(--fmu-ease-out); }
+.fmu-toast svg.fi { width: 16px; height: 16px; }
+
+/* Connect: Google Sheets set-up steps */
+.fmu-howto { padding: 12px 14px; display: grid; gap: 10px; font-size: 13px; }
+.fmu-howto ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.fmu-script { margin: 0; font-variant-ligatures: none; max-height: 220px; overflow: auto; font: 11.5px/1.5 var(--fmu-font-mono); color: var(--tx); background: var(--surface2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; white-space: pre; }
+.fmu-script:focus-visible { outline: 2px solid var(--accent, #4f46e5); outline-offset: 2px; }
+.fmu-pal-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

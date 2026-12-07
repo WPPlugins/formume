@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "formume/form",
+	"version": "1.0.0",
+	"title": "Formume form",
+	"category": "widgets",
+	"icon": "feedback",
+	"description": "Show a Formume form on the page, or as a popup.",
+	"keywords": [ "form", "contact", "quote", "popup" ],
+	"textdomain": "formume",
+	"attributes": {
+		"formId": { "type": "string", "default": "" },
+		"popup": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "formume-block",
+	"editorStyle": "formume-form"
+}
